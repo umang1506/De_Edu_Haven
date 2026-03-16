@@ -1,4 +1,4 @@
-from django.db import models
+from django.db.models import Q
 from rest_framework import viewsets, permissions, status
 from rest_framework.response import Response
 from rest_framework.decorators import action
@@ -27,8 +27,8 @@ class PostViewSet(viewsets.ModelViewSet):
         
         if search:
             queryset = queryset.filter(
-                models.Q(title__icontains=search) | 
-                models.Q(body__icontains=search)
+                Q(title__icontains=search) | 
+                Q(body__icontains=search)
             )
         if tag:
             queryset = queryset.filter(tags__slug=tag)
